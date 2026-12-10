@@ -1,26 +1,31 @@
-import { Logo } from "@rosspower/ui/components/Logo";
-import { hero } from "@/content/home";
+import { Button } from "@/components/ui/Button";
+import { hero } from "@/content/onepage";
 import { HeroVideo } from "./HeroVideo";
 
 /**
- * Homepage hero, as on Andi's board: the event video in a rounded card under a forest wash, with the
- * Ross Power logo in cream, at the bottom, centred. Book ross lives in the header.
- * The earlier heroes are kept in HeroQuote.tsx and HeroSpotlight.tsx.
+ * The hero: the event video edge to edge under a dark wash, with the one-pager's headline set over it,
+ * bottom left. The earlier heroes are kept in HeroQuote.tsx and HeroSpotlight.tsx.
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="mx-auto w-full max-w-site px-(--section-px) pt-6 pb-10">
-      <div className="relative h-[560px] overflow-hidden rounded-panel bg-ink [--hero-pad:24px] laptop:h-[640px] laptop:[--hero-pad:56px]">
-        <div aria-hidden className="absolute inset-0">
-          <HeroVideo src={hero.video.src} poster={hero.video.poster} />
-          <div className="absolute inset-0 bg-[rgba(15,30,51,0.5)]" />
-        </div>
-        <div className="absolute inset-0 flex items-end justify-center p-(--hero-pad)">
-          {/* The Ross Power logo in cream, bottom centre, as wide as the card allows; the heading text is for screen readers and search. */}
-          <h1 id="hero-title" className="w-full max-w-[1040px]">
-            <span className="sr-only">{hero.name}</span>
-            <Logo className="w-full" color="#f4f0e8" />
-          </h1>
+    <section aria-labelledby="hero-title" className="relative w-full overflow-hidden bg-ink text-cream">
+      <div aria-hidden className="absolute inset-0">
+        <HeroVideo src={hero.video.src} poster={hero.video.poster} />
+        <div className="absolute inset-0 bg-[rgba(0,0,0,0.55)]" />
+      </div>
+      <div className="relative mx-auto flex min-h-[560px] w-full max-w-site flex-col justify-end gap-6 px-(--section-px) pt-24 pb-10 tablet:min-h-[min(84vh,820px)] tablet:gap-8 tablet:pb-14">
+        <p className="type-label text-cream/85">{hero.label}</p>
+        <h1 id="hero-title" className="max-w-[15ch]">
+          {hero.headline}
+        </h1>
+        <p className="type-p-lg max-w-[56ch] text-cream/90">{hero.body}</p>
+        <div className="flex flex-wrap gap-3">
+          <Button href={hero.primary.href} variant="cream">
+            {hero.primary.label}
+          </Button>
+          <Button href={hero.secondary.href} variant="outline-light">
+            {hero.secondary.label}
+          </Button>
         </div>
       </div>
     </section>

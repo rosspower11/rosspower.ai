@@ -5,65 +5,87 @@
 @source "../../../../packages/ui/src";
 
 /* ------------------------------------------------------------------
-   rosspower.ai look: Andi's text style on our layout, in aipowered.xyz's colours
-   (aipowered-website src/app/globals.css, its "ground-soft" paper and sand).
+   rosspower.ai look (Dec 2026 redesign): white and black, thin rules, square corners.
+   Serif headlines, Helvetica body, small monospace labels, as on Ross's one-pager.
    packages/ui/theme.css stays as it is (links.rosspower.ai uses it); these override it here only.
    ------------------------------------------------------------------ */
 @theme {
-  --color-cream: #f4f0e8; /* paper: page background, text on dark */
-  --color-sand: #ece6d9; /* alternate sections and cards */
-  --color-ink: #0f1e33; /* navy: text, buttons, dark panels */
-  --color-mid: #4a6284; /* blue: accents, link hover */
-  --color-wash: #b7c6e2; /* light blue: ticker, pills */
-  --color-card: #faf7f3; /* raised cards on paper */
-  /* The other names used here, mapped onto those. */
-  --color-pine: #4a6284; /* Ross's line band and hovers on navy */
-  --color-sage: #b7c6e2; /* pills and photo placeholders */
-  --color-ice: #b7c6e2;
-  --color-sky: #b7c6e2;
-  --color-accent: #b7c6e2;
-  --color-blue: #4a6284;
-  --color-stone: #ece6d9;
+  --color-cream: #ffffff; /* page background, text on dark */
+  --color-sand: #f3f2ee; /* alternate sections */
+  --color-ink: #111111; /* text, buttons, dark bands */
+  --color-mid: #77776f; /* grey: the second colour in titles, link hover */
+  --color-wash: #e6e5df; /* light grey: placeholders */
+  --color-card: #f3f2ee;
+  /* The other names used across the site, mapped onto those. */
+  --color-pine: #333333;
+  --color-sage: #e6e5df;
+  --color-ice: #f3f2ee;
+  --color-sky: #e6e5df;
+  --color-accent: #e6e5df;
+  --color-blue: #111111;
+  --color-stone: #e6e5df;
 
-  /* Helvetica Neue, as on aipowered.xyz (no web font to load). */
   --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Square corners everywhere, including the shared booking form. */
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
-/* Type sizes: section titles 40 to 56px, intros 19px, body 17px, labels 15px. */
+/* Type sizes: the hero line 44 to 104px, section titles 36 to 56px, body 17px, labels 13px. */
 :root {
-  --fs-h2: 40px;
-  --fs-p-lg: 17px;
+  --fs-h1: clamp(44px, 6.4vw, 104px);
+  --fs-h2: 36px;
+  --fs-p-lg: 18px;
   --fs-p: 17px;
-  --fs-label: 15px;
+  --fs-label: 13px;
 }
 @media (min-width: 810px) {
   :root {
-    --fs-h2: 48px;
-    --fs-p-lg: 19px;
+    --fs-h1: clamp(44px, 6.4vw, 104px);
+    --fs-h2: 46px;
+    --fs-p-lg: 20px;
     --fs-p: 17px;
-    --fs-label: 15px;
+    --fs-label: 13px;
   }
 }
 @media (min-width: 1200px) {
   :root {
+    --fs-h1: clamp(44px, 6.4vw, 104px);
     --fs-h2: 56px;
     --fs-p: 17px;
   }
 }
+@media (min-width: 1440px) {
+  :root {
+    --fs-h1: clamp(44px, 6.4vw, 104px);
+    --fs-h2: 56px;
+  }
+}
 
-/*
- * Section titles, as on aipowered.xyz: all Instrument Serif, with the .voice words in italic and the second
- * colour (mid blue on light grounds, wash on dark; set per Section). Card titles (h3) stay medium sans.
- * In the utilities layer, after the shared theme: beats its serif headings and base element styles,
- * while classes on an element (type-label, text-*, leading-*) still win over these element rules.
- * Sizes still come from the type scale above.
- */
 @layer base {
   /* The nav isn't fixed, so anchor jumps land at the top of their section. */
   html { scroll-padding-top: 0; }
 }
 
+/*
+ * In the utilities layer, after the shared theme: beats its base element styles, while classes on
+ * an element (text-*, leading-*) still win over these element rules.
+ */
 @layer utilities {
+  /* Headlines are Instrument Serif in sentence case (the shared theme's h1 is all-caps Anton). */
+  h1,
+  .type-h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    text-transform: none;
+  }
   h2,
   .type-h2 {
     font-family: var(--font-serif);
@@ -81,23 +103,32 @@
     font-weight: 500;
     letter-spacing: -0.02em;
   }
-  /* Labels are plain, not spaced-out capitals. */
+  /* Labels: small monospace, sentence case. */
   .type-label {
+    font-family: var(--font-mono);
+    font-weight: 400;
     letter-spacing: 0;
   }
   p,
   .type-p {
     line-height: 1.55;
   }
-  /* The booking form (shared with links, which keeps its capitals): lowercase labels and a sentence-case pill button here. */
+  /* The booking form (shared with links, which keeps its capitals): sentence-case labels and button here. */
   form label > span:first-child {
     letter-spacing: 0;
-    text-transform: lowercase;
+    text-transform: none;
   }
   form button[type="submit"] {
-    border-radius: 999px;
+    border-radius: 0;
     letter-spacing: 0;
     text-transform: none;
+  }
+  /* A talk row's + turns to a cross when it's open. */
+  details[open] > summary .talk-mark {
+    transform: rotate(45deg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 

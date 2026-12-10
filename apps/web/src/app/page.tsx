@@ -1,31 +1,23 @@
 import { About } from "@/components/home/About";
-import { Events } from "@/components/home/Events";
+import { Contact } from "@/components/home/Contact";
 import { Hero } from "@/components/home/Hero";
-import { Quotes } from "@/components/home/Quotes";
-import { Stats } from "@/components/home/Stats";
-import { Talks } from "@/components/home/Talks";
-import { Work } from "@/components/home/Work";
-import { Ticker } from "@/components/home/Ticker";
-import { RossLine } from "@/components/home/RossLine";
-import { Chats } from "@/components/home/Chats";
+import { Speaking } from "@/components/home/Speaking";
+import { Voices } from "@/components/home/Voices";
+import { WhatIDo } from "@/components/home/WhatIDo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeGraph } from "@/lib/structured-data";
 
-/** Andi's feedback: eight blocks with one job, booking Ross as a keynote speaker, with podcasts as the second route. */
+/** The one-page site: who Ross is, everything he does and who it is for, then speaking, about and contact. */
 export default function HomePage() {
   return (
     <>
       <JsonLd data={homeGraph} />
       <Hero />
-      <Ticker />
-      <RossLine />
+      <WhatIDo />
+      <Speaking />
       <About />
-      <Stats />
-      <Talks />
-      <Chats />
-      <Events />
-      <Quotes />
-      <Work />
+      <Voices />
+      <Contact />
     </>
   );
 }
