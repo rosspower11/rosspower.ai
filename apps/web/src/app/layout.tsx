@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { shareImage } from "@/lib/metadata";
-import { Anton, Instrument_Serif } from "next/font/google";
+import { Anton, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothAnchors } from "@/components/layout/SmoothAnchors";
@@ -26,10 +26,17 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+/** Section labels and small facts. */
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
+
 /** Homepage SEO, from the build pack (00. START HERE). */
-const title = "Ross Power | AI speaker, educator and founder of AI Powered";
+const title = "Ross Power | Founder of AI Powered, AI speaker and educator";
 const description =
-  "Book Ross Power, the AI speaker who makes AI simple. Keynotes and podcasts for founders, teams and leaders, from Bali to London.";
+  "Ross Power is the founder of AI Powered, based in Dubai. He trains teams, sets up AI inside companies, helps experts turn what they know into products, and speaks internationally.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -59,12 +66,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f0e8",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${anton.variable} ${instrumentSerif.variable}`}>
+    <html lang="en-GB" className={`${anton.variable} ${instrumentSerif.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={siteGraph} />
         <SiteHeader />

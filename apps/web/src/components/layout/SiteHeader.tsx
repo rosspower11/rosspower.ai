@@ -7,11 +7,11 @@ import { ArrowUpRight } from "@rosspower/ui/components/Icon";
 import { Logo } from "@rosspower/ui/components/Logo";
 import { bookLink, mainNav, menuNav } from "@/content/nav";
 
-/** Ross Power wordmark: forest on the cream bar, cream inside the dark menu. */
+/** Ross Power wordmark: black on the white bar, white inside the dark menu. */
 function Brand({ onClick, light = true }: { onClick?: () => void; light?: boolean }) {
   return (
     <Link href="/" onClick={onClick} aria-label="Ross Power, home" className="flex items-center py-2">
-      <Logo className="w-[148px] tablet:w-[176px]" color={light ? "#f4f0e8" : "#0f1e33"} />
+      <Logo className="w-[148px] tablet:w-[176px]" color={light ? "#ffffff" : "#111111"} />
     </Link>
   );
 }
@@ -33,39 +33,38 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    // Full width, flat on the page, not fixed (scrolls away with it). Ross's roles on the left,
-    // book ross on the right. Phones: the menu button on the left instead (the roles are in the menu).
-    <header className="w-full bg-cream text-ink">
-      <div className="mx-auto flex w-full max-w-site items-center justify-between gap-4 px-(--section-px) pt-4 pb-2 tablet:pt-[18px] tablet:pb-2.5">
+    // Full width, flat on the page, not fixed (scrolls away with it): wordmark left, sections and Book Ross right.
+    // Phones: wordmark left, menu button right (the sections are in the menu).
+    <header className="w-full border-b border-ink bg-cream text-ink">
+      <div className="mx-auto flex w-full max-w-site items-center justify-between gap-6 px-(--section-px) py-3 tablet:py-4">
+        <Brand light={false} />
+        <div className="hidden items-center gap-8 tablet:flex">
+          <nav aria-label="Main">
+            <ul className="flex flex-row items-center gap-8">
+              {mainNav.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="type-label inline-flex min-h-11 items-center transition-colors hover:text-mid">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Button href={bookLink.href} variant="ink" size="sm">
+            {bookLink.label}
+          </Button>
+        </div>
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-label="Open menu"
-          className="-ml-3 flex size-11 flex-col items-center justify-center gap-1.5 rounded-full tablet:hidden"
+          className="-mr-3 flex size-11 flex-col items-center justify-center gap-1.5 tablet:hidden"
         >
-          <span className="h-[1.5px] w-5 bg-current" />
-          <span className="h-[1.5px] w-5 bg-current" />
+          <span className="h-px w-5 bg-current" />
+          <span className="h-px w-5 bg-current" />
         </button>
-        <nav aria-label="Main" className="hidden tablet:block">
-          <ul className="flex flex-row items-center gap-8">
-            {mainNav.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block py-0.5 text-[16px] leading-5 font-semibold transition-colors hover:text-mid tablet:inline-flex tablet:min-h-11 tablet:items-center tablet:py-0"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <Button href={bookLink.href} variant="ink" size="sm">
-          {bookLink.label}
-        </Button>
       </div>
 
       <dialog
@@ -76,18 +75,18 @@ export function SiteHeader() {
       >
         <div className="mx-auto flex h-full w-full max-w-site flex-col px-5 tablet:px-(--section-px)">
           {/* The same row as the header, so the close button sits where the menu button was. */}
-          <div className="flex shrink-0 items-center justify-between py-4">
+          <div className="flex shrink-0 items-center justify-between py-3">
+            <Brand onClick={close} />
             <button
               type="button"
               onClick={close}
               autoFocus
               aria-label="Close menu"
-              className="relative flex size-11 items-center justify-center rounded-full border-[1.5px] border-cream/30"
+              className="relative -mr-3 flex size-11 items-center justify-center"
             >
               <span className="absolute h-px w-5 rotate-45 bg-cream" />
               <span className="absolute h-px w-5 -rotate-45 bg-cream" />
             </button>
-            <Brand onClick={close} />
           </div>
 
           <nav aria-label="Menu" className="my-auto flex flex-col py-8">
@@ -96,9 +95,9 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={close}
-                className="group flex items-baseline gap-4 border-b border-cream/10 py-3 font-sans text-[44px] leading-none font-medium tracking-[-0.03em] lowercase transition-colors hover:text-accent tablet:text-[72px]"
+                className="group flex items-baseline gap-4 border-b border-cream/20 py-4 font-serif text-[44px] leading-none transition-colors hover:text-wash tablet:text-[72px]"
               >
-                <span className="type-label font-sans text-cream/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="type-label text-cream/60 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 {link.label}
               </Link>
             ))}

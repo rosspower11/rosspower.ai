@@ -7,10 +7,10 @@ export const contactPage = {
     description:
       "Book Ross Power for a keynote or a podcast. Tell us about your event and the team will come back to you.",
   },
-  body: "Tell us about your event, your audience and what you want them to leave with. Mary from Ross's team will come back to you within two working days.",
+  body: "Tell us about your event, your audience and what you want them to leave with. We'll come back to you within two working days.",
   thanks: {
     title: "Thank you",
-    body: "Your enquiry is with Mary. She'll come back to you within two working days.",
+    body: "We've got your enquiry and will come back to you within two working days.",
   },
 };
 
