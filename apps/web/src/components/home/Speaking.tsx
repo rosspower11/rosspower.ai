@@ -2,12 +2,13 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
-import { keynotes, speaking } from "@/content/onepage";
+import { hero, keynotes, speaking } from "@/content/onepage";
+import { HeroVideo } from "./HeroVideo";
 import { SectionHead } from "./SectionHead";
 
 /**
  * Speaking: the four keynotes as ruled rows that open in place (plain <details>, so all the text is in
- * the HTML for search and AI crawlers), then what applies to every talk, then two recent stages.
+ * the HTML for search and AI crawlers), then two recent stages.
  */
 export function Speaking() {
   return (
@@ -20,25 +21,30 @@ export function Speaking() {
           </Button>
         </div>
 
+        {/* The event film that used to be the hero: muted, looping. */}
+        <div className="relative aspect-video w-full overflow-hidden border border-ink bg-ink">
+          <HeroVideo src={hero.video.src} poster={hero.video.poster} />
+        </div>
+
         <div className="border-t border-ink">
           {keynotes.map((talk, i) => (
             <details key={talk.slug} id={`talk-${talk.slug}`} className="group border-b border-ink">
               <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-2 py-6 tablet:grid-cols-12 tablet:gap-x-10 tablet:py-8">
                 <span className="type-label text-ink/60 tabular-nums tablet:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex flex-col gap-2 tablet:col-span-10 tablet:grid tablet:grid-cols-10 tablet:gap-x-10">
-                  <span className="font-serif text-[28px] leading-[1.08] tracking-[-0.01em] tablet:col-span-6 laptop:text-[36px]">
+                  <span className="font-display text-[21px] leading-[1.15] tracking-[-0.04em] tablet:col-span-6 laptop:text-[26px]">
                     {talk.title}
                   </span>
                   <span className="type-label text-ink/70 tablet:col-span-4 tablet:pt-2">For: {talk.audience}</span>
                 </span>
-                <span aria-hidden className="talk-mark justify-self-end font-serif text-[32px] leading-none transition-transform tablet:col-span-1">
+                <span aria-hidden className="talk-mark justify-self-end font-display text-[26px] leading-none transition-transform tablet:col-span-1">
                   +
                 </span>
               </summary>
 
               <div className="grid gap-x-10 gap-y-8 pb-10 tablet:grid-cols-12">
                 <div className="flex flex-col gap-5 tablet:col-span-6 tablet:col-start-2">
-                  <p className="font-serif text-[22px] leading-[1.3] italic">{talk.promise}</p>
+                  <p className="font-display text-[17px] leading-[1.4] tracking-[-0.03em]">{talk.promise}</p>
                   <p className="text-ink/85">{talk.description}</p>
                   <p className="type-p-sm text-ink/75">
                     <span className="font-bold">Formats:</span> {talk.formats}
@@ -62,20 +68,7 @@ export function Speaking() {
           ))}
         </div>
 
-        <div className="grid gap-x-10 gap-y-10 laptop:grid-cols-12">
-          <div className="laptop:col-span-5">
-            <p className="type-label mb-3 text-ink/70">For every talk</p>
-            <dl className="border-t border-ink">
-              {speaking.facts.map((fact) => (
-                <div key={fact.term} className="grid grid-cols-[110px_1fr] gap-4 border-b border-ink/25 py-3.5">
-                  <dt className="type-label pt-0.5">{fact.term}</dt>
-                  <dd className="type-p-sm text-ink/85">{fact.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="laptop:col-span-7">
+        <div>
             <p className="type-label mb-3 text-ink/70">{speaking.stagesLabel}</p>
             <ul className="grid gap-6 border-t border-ink pt-6 tablet:grid-cols-2">
               {speaking.stages.map((stage) => (
@@ -85,16 +78,15 @@ export function Speaking() {
                       src={stage.src}
                       alt={stage.alt}
                       fill
-                      sizes="(min-width: 1200px) 400px, (min-width: 810px) 50vw, 100vw"
+                      sizes="(min-width: 810px) 50vw, 100vw"
                       className="object-cover object-[50%_30%]"
                     />
                   </div>
-                  <h3 className="font-serif text-[24px] leading-[1.1] font-normal tracking-[-0.01em]">{stage.title}</h3>
+                  <h3 className="font-display text-[19px] leading-[1.15] font-normal tracking-[-0.04em]">{stage.title}</h3>
                   <p className="type-label text-ink/70">{stage.meta}</p>
                 </li>
               ))}
             </ul>
-          </div>
         </div>
       </Container>
     </Section>

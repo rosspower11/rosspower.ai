@@ -6,8 +6,8 @@
 /** Ross's profiles. `followers` is shown on links.rosspower.ai. */
 // TODO(ross): confirm the follower counts (copied from aipowered-website src/lib/social-stats.ts).
 export const socials = [
-  { label: "Instagram", handle: "@rosspower", href: "https://www.instagram.com/rosspower/", followers: "40K+" },
-  { label: "LinkedIn", handle: "in/rosspower11", href: "https://www.linkedin.com/in/rosspower11", followers: "45K+" },
+  { label: "Instagram", handle: "@rosspower", href: "https://www.instagram.com/rosspower/", followers: "50K+" },
+  { label: "LinkedIn", handle: "in/rosspower11", href: "https://www.linkedin.com/in/rosspower11", followers: "15K+" },
   { label: "X", handle: "@rosspower", href: "https://x.com/rosspower", followers: "50K+" },
   { label: "YouTube", handle: "@rosspower11", href: "https://www.youtube.com/@rosspower11", followers: "15K+" },
 ] as const;

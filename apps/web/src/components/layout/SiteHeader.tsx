@@ -11,7 +11,7 @@ import { bookLink, mainNav, menuNav } from "@/content/nav";
 function Brand({ onClick, light = true }: { onClick?: () => void; light?: boolean }) {
   return (
     <Link href="/" onClick={onClick} aria-label="Ross Power, home" className="flex items-center py-2">
-      <Logo className="w-[148px] tablet:w-[176px]" color={light ? "#ffffff" : "#111111"} />
+      <Logo className="w-[148px] tablet:w-[176px]" color={light ? "#ffffff" : "#2b2b2d"} />
     </Link>
   );
 }
@@ -95,7 +95,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={close}
-                className="group flex items-baseline gap-4 border-b border-cream/20 py-4 font-serif text-[44px] leading-none transition-colors hover:text-wash tablet:text-[72px]"
+                className="group flex items-baseline gap-4 border-b border-cream/20 py-4 font-display text-[32px] leading-none tracking-[-0.04em] transition-colors hover:text-wash tablet:text-[52px]"
               >
                 <span className="type-label text-cream/60 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 {link.label}
