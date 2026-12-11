@@ -43,7 +43,7 @@ const plexMono = IBM_Plex_Mono({
 /** Homepage SEO, from the build pack (00. START HERE). */
 const title = "Ross Power | Founder of AI Powered, AI speaker and educator";
 const description =
-  "Ross Power is the founder of AI Powered, based in Dubai. He trains teams, sets up AI inside companies, helps experts turn what they know into products, and speaks internationally.";
+  "Ross Power is the founder of AI Powered. He trains teams, sets up AI inside companies, helps experts turn what they know into products, and speaks internationally.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -11,7 +11,7 @@ export const hero = {
   /** Ross's line, and the title of his first keynote. */
   quote: "The only limitation is your imagination.",
   headline: "Guiding people and businesses to put AI to work properly.",
-  body: "I'm the founder of AI Powered, based in Dubai. I train teams, set up AI inside companies and help experts turn what they know into products.",
+  body: "I'm the founder of AI Powered. I train teams, set up AI inside companies and help experts turn what they know into products.",
   primary: { label: "See what I do", href: "/#work" },
   secondary: { label: "Book Ross", href: "/#contact" },
   video: {
@@ -63,7 +63,7 @@ export const work: { audience: string; rows: WorkRow[] }[] = [
         name: "AI Powered",
         sub: "Education",
         logo: aiPoweredLogo,
-        body: "Teaching I deliver myself: live workshops, in-person events, and AI education in schools and universities.",
+        body: "I deliver live and virtual education: human-centred innovation, ideation and strategy workshops based on design thinking methodologies.",
         meta: "Workshops · events · schools and universities",
         link: { label: "Ask about teaching", href: "/#contact" },
       },
@@ -144,7 +144,7 @@ export const work: { audience: string; rows: WorkRow[] }[] = [
 export const numbers = [
   { value: "100,000+", label: "followers following along across every platform" },
   { value: "200+", label: "people trained through the AI Powered methodology, as individuals and inside companies" },
-  { value: "Dubai", label: "is home. I speak and work internationally, and I come to you" },
+  { value: "2027", label: "speaking already planned across the US, London, Bali, Dubai, Singapore and more" },
 ];
 
 export type Keynote = {
@@ -228,7 +228,7 @@ export const keynotes: Keynote[] = [
 
 export const speaking = {
   label: "Speaking",
-  body: "Every talk names one audience and one problem, and each is tailored to your event. I travel from Dubai and speak internationally.",
+  body: "Every talk names one audience and one problem, and each is tailored to your event. I travel internationally, with speaking already planned across the US, London, Bali, Dubai, Singapore and more through 2027.",
   /** Applies to every talk (the speaking draft's "Applies to every talk"). */
   stagesLabel: "Recent stages",
   stages: [
@@ -250,7 +250,7 @@ export const speaking = {
 export const about = {
   label: "About",
   body: [
-    "I'm the founder of AI Powered, based in Dubai. I speak on putting AI to work in companies, people teams and expert businesses.",
+    "I'm the founder of AI Powered. I speak on putting AI to work in companies, people teams and expert businesses.",
     "I grew up in an entrepreneurial family and was always the one asking the questions. Today I take complex ideas and make them simple, for keynote audiences, boardrooms and classrooms. I work internationally and I come to you.",
   ],
   /** Ross's black and white profile photo (1280×1600). */

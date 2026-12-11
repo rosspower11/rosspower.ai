@@ -32,7 +32,7 @@ export const family = {
       href: undefined,
       photo: "/static/family/ross-power.jpg",
       position: "center 20%",
-      bio: "And me. I'm the founder of AI Powered, based in Dubai. I train teams, set up Claude inside companies of 50 to 450 people and help experts turn what they know into products. More than 200 people have been trained through the AI Powered methodology, and my Productize Yourself events have run in Bali, London and online. I speak and write about AI in plain English for more than 100,000 followers.",
+      bio: "And me. I'm the founder of AI Powered. I train teams, set up Claude inside companies of 50 to 450 people and help experts turn what they know into products. More than 200 people have been trained through the AI Powered methodology, and my Productize Yourself events have run in Bali, London and online. I speak and write about AI in plain English for more than 100,000 followers.",
     },
     {
       name: "Tj Power",
