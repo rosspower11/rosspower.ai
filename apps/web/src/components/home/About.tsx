@@ -1,10 +1,9 @@
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { about } from "@/content/onepage";
 import { SectionHead } from "./SectionHead";
 
-/** About: a short first-person bio beside Ross's black and white portrait. */
+/** About: a short first-person bio (his portrait is in the hero). */
 export function About() {
   return (
     <Section id="about" aria-labelledby="about-title">
@@ -18,15 +17,6 @@ export function About() {
               </p>
             ))}
           </div>
-        </div>
-        <div className="relative aspect-[4/5] w-full max-w-[460px] overflow-hidden bg-wash laptop:col-span-5 laptop:justify-self-end">
-          <Image
-            src={about.photo.src}
-            alt={about.photo.alt}
-            fill
-            sizes="(min-width: 1200px) 460px, 100vw"
-            className="object-cover"
-          />
         </div>
       </Container>
     </Section>

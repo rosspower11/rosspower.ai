@@ -12,21 +12,22 @@
 @theme {
   --color-cream: #ffffff; /* page background, text on dark */
   --color-sand: #f3f2ee; /* alternate sections */
-  --color-ink: #111111; /* text, buttons, dark bands */
+  --color-ink: #2b2b2d; /* text, buttons, dark bands */
   --color-mid: #77776f; /* grey: the second colour in titles, link hover */
   --color-wash: #e6e5df; /* light grey: placeholders */
   --color-card: #f3f2ee;
   /* The other names used across the site, mapped onto those. */
-  --color-pine: #333333;
+  --color-pine: #47474a;
   --color-sage: #e6e5df;
   --color-ice: #f3f2ee;
   --color-sky: #e6e5df;
   --color-accent: #e6e5df;
-  --color-blue: #111111;
+  --color-blue: #2b2b2d;
   --color-stone: #e6e5df;
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Square corners everywhere, including the shared booking form. */
   --radius-card: 0px;
@@ -36,18 +37,18 @@
   --radius-2xl: 0px;
 }
 
-/* Type sizes: the hero line 44 to 104px, section titles 36 to 56px, body 17px, labels 13px. */
+/* Type sizes: the hero line 34 to 64px (monospace runs wide), section titles 36 to 56px, body 17px, labels 13px. */
 :root {
-  --fs-h1: clamp(44px, 6.4vw, 104px);
-  --fs-h2: 36px;
+  --fs-h1: clamp(34px, 4.6vw, 64px);
+  --fs-h2: 30px;
   --fs-p-lg: 18px;
   --fs-p: 17px;
   --fs-label: 13px;
 }
 @media (min-width: 810px) {
   :root {
-    --fs-h1: clamp(44px, 6.4vw, 104px);
-    --fs-h2: 46px;
+    --fs-h1: clamp(34px, 4.6vw, 64px);
+    --fs-h2: 38px;
     --fs-p-lg: 20px;
     --fs-p: 17px;
     --fs-label: 13px;
@@ -55,15 +56,15 @@
 }
 @media (min-width: 1200px) {
   :root {
-    --fs-h1: clamp(44px, 6.4vw, 104px);
-    --fs-h2: 56px;
+    --fs-h1: clamp(34px, 4.6vw, 64px);
+    --fs-h2: 44px;
     --fs-p: 17px;
   }
 }
 @media (min-width: 1440px) {
   :root {
-    --fs-h1: clamp(44px, 6.4vw, 104px);
-    --fs-h2: 56px;
+    --fs-h1: clamp(34px, 4.6vw, 64px);
+    --fs-h2: 44px;
   }
 }
 
@@ -77,21 +78,21 @@
  * an element (text-*, leading-*) still win over these element rules.
  */
 @layer utilities {
-  /* Headlines are Instrument Serif in sentence case (the shared theme's h1 is all-caps Anton). */
+  /* Headlines are Geist Mono in sentence case (the shared theme's h1 is all-caps Anton). */
   h1,
   .type-h1 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
     text-transform: none;
   }
   h2,
   .type-h2 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.05;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
   }
   /* Long titles take two lines, the italic accent starting the second; short ones stay on one line. */
   .title-split .voice {

@@ -1,4 +1,5 @@
 import { asset, video } from "@rosspower/ui/lib/asset";
+import { socials } from "@rosspower/ui/content/brand";
 
 /**
  * All the copy for the one-page site (Dec 2026 redesign). The page mirrors Ross's one-pager:
@@ -7,7 +8,8 @@ import { asset, video } from "@rosspower/ui/lib/asset";
  */
 
 export const hero = {
-  label: "Ross Power · Founder of AI Powered · Dubai, UAE",
+  /** Ross's line, and the title of his first keynote. */
+  quote: "The only limitation is your imagination.",
   headline: "Guiding people and businesses to put AI to work properly.",
   body: "I'm the founder of AI Powered, based in Dubai. I train teams, set up AI inside companies and help experts turn what they know into products.",
   primary: { label: "See what I do", href: "/#work" },
@@ -30,6 +32,8 @@ export type WorkRow = {
   logo?: { kind: "mask" | "image"; src: string; ratio: number; height: number } | { kind: "ross" };
   /** Bookable options shown as buttons in place of the row's single link (the row itself is then not a link). */
   options?: { label: string; detail: string; href: string }[];
+  /** Partner logos shown small and grey under the row's text. */
+  partners?: { name: string; src: string; ratio: number; height: number }[];
   /** Two photos shown under the row. */
   photos?: { src: string; alt: string; position?: string }[];
 };
@@ -72,9 +76,17 @@ export const work: { audience: string; rows: WorkRow[] }[] = [
         name: "AI Powered",
         sub: "Partners",
         logo: aiPoweredLogo,
-        body: "I license the AI Powered methodology and white-label my services, so a community can offer AI training under its own brand.",
-        meta: "Partners include Voyria and BIP100",
+        body: "I license the AI Powered methodology and white-label my services, so any thought leader, educator or community can offer AI training under their own brand.",
+        meta: "With Voyria: from AI-dabbling to AI-powered in six weeks · also BIP100",
+        partners: [
+          { name: "Voyria", src: "/static/work/logo-voyria.png", ratio: 176 / 64, height: 30 },
+          { name: "BIP100 Club", src: "/static/work/logo-bip100.webp", ratio: 780 / 200, height: 30 },
+        ],
         link: { label: "Ask about partnering", href: "/#contact" },
+        options: [
+          { label: "Voyria AI course", detail: "Cohort 2 · starting January 2027", href: "https://voyria.com/ai-course-cohort2" },
+          { label: "Ask about partnering", detail: "License the methodology", href: "/#contact" },
+        ],
       },
     ],
   },
@@ -218,21 +230,6 @@ export const speaking = {
   label: "Speaking",
   body: "Every talk names one audience and one problem, and each is tailored to your event. I travel from Dubai and speak internationally.",
   /** Applies to every talk (the speaking draft's "Applies to every talk"). */
-  facts: [
-    { term: "Formats", detail: "Keynote, keynote plus working session, or virtual." },
-    {
-      term: "Tailoring",
-      detail:
-        "One 30 minute call with the organiser, examples swapped for the audience's sector, and the event theme worked into the opening and close.",
-    },
-    {
-      term: "On the day",
-      detail:
-        "HDMI from my own laptop, a clip-on or headset microphone and a slide clicker. Each live moment has a recorded version ready, so nothing depends on the venue's wifi.",
-    },
-    { term: "Afterwards", detail: "Slides and a one-page summary for attendees, sent to the organiser the same day." },
-    { term: "Fee", detail: "On request. I travel from Dubai." },
-  ],
   stagesLabel: "Recent stages",
   stages: [
     {
@@ -260,9 +257,6 @@ export const about = {
   photo: { src: asset("images/ross/portrait.jpg"), alt: "Ross Power, black and white portrait" },
 };
 
-export const voices = {
-  label: "In their words",
-};
 
 export const contact = {
   label: "Contact",
@@ -283,4 +277,10 @@ export const footer = {
   ],
   company:
     "AI Powered Group L.L.C-FZ · Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, 417541 Dubai, United Arab Emirates",
+};
+
+/** "Find Ross Power": his three main profiles, with the follower counts kept in packages/ui/src/content/brand.ts. */
+export const find = {
+  label: "Find Ross Power",
+  profiles: (["X", "Instagram", "LinkedIn"] as const).map((label) => socials.find((s) => s.label === label)!),
 };

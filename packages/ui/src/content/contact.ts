@@ -4,7 +4,7 @@
  */
 
 /** What the enquiry is for. Shown in the form and in the email and Slack alert. */
-export const enquiryTypes = ["Keynote", "Workshop", "Executive briefing", "Podcast", "Something else"] as const;
+export const enquiryTypes = ["Keynote", "Workshop", "Executive briefing", "Podcast", "Partnership", "Licensing", "Something else"] as const;
 
 /** Field limits, shared by the form and the API so both check the same thing. */
 export const limits = { short: 120, message: 3000 } as const;

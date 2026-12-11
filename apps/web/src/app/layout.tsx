@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { shareImage } from "@/lib/metadata";
-import { Anton, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Anton, Geist_Mono, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothAnchors } from "@/components/layout/SmoothAnchors";
@@ -24,6 +24,13 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+});
+
+/** Headings, names and numbers (the same face as aip100.com). */
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 /** Section labels and small facts. */
@@ -71,7 +78,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${anton.variable} ${instrumentSerif.variable} ${plexMono.variable}`}>
+    <html lang="en-GB" className={`${anton.variable} ${instrumentSerif.variable} ${geistMono.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={siteGraph} />
         <SiteHeader />

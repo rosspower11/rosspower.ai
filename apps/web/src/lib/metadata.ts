@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { asset } from "@rosspower/ui/lib/asset";
 
-/** Share image: a still from the HR APAC keynote with the name on it (1200×630, R2 via /assets). */
+/** Share image: Ross speaking to a seated room (1200×630, served from public/static). */
 export const shareImage = {
-  url: asset("images/og/og-ross-power.jpg"),
+  url: "/static/og/og-ross-power.jpg",
   width: 1200,
   height: 630,
-  alt: "Ross Power on stage at HR APAC Forum, Bali",
+  alt: "Ross Power speaking to a seated audience",
 };
 
 /**
