@@ -24,7 +24,7 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <div className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-wash tablet:col-span-5 tablet:justify-self-end">
+        <div className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[18px] bg-wash tablet:col-span-5 tablet:justify-self-end">
           <Image src={about.photo.src} alt={about.photo.alt} fill priority sizes="(min-width: 768px) 440px, 100vw" className="object-cover" />
         </div>
       </div>
