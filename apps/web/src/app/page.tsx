@@ -18,10 +18,10 @@ export default function HomePage() {
       <WhatIDo />
       <Speaking />
       <About />
+      <Family />
       <Voices />
       <Contact />
       <Find />
-      <Family />
     </>
   );
 }

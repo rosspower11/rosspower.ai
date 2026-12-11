@@ -11,7 +11,6 @@ export function Family() {
   return (
     <Section
       id="family"
-      tone="sand"
       aria-labelledby="family-title"
       className="overflow-hidden"
     >
