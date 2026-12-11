@@ -1,5 +1,6 @@
 import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
+import { Family } from "@/components/home/Family";
 import { Find } from "@/components/home/Find";
 import { Hero } from "@/components/home/Hero";
 import { Speaking } from "@/components/home/Speaking";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Voices />
       <Contact />
       <Find />
+      <Family />
     </>
   );
 }
