@@ -14,7 +14,7 @@ export const hero = {
 
 /** Ross's line, the band after the ticker (from Andi's board). */
 export const rossLine = {
-  quote: "“The only limitation is your imagination.”",
+  quote: "“Your only limitation is your imagination.”",
   signature: "ross power",
 };
 
@@ -22,7 +22,7 @@ export const rossLine = {
 export const heroQuote = {
   eyebrow: "Founder · Speaker · Educator",
   /** The H1, in two lines; the second takes the italic accent. */
-  headline: ["The only limitation", "is your imagination."],
+  headline: ["Your only limitation", "is your imagination."],
   video: {
     src: video("videos/hero/hero-home.mp4"),
     poster: asset("images/hero/hero-home-poster.jpg"),
