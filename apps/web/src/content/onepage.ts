@@ -9,7 +9,7 @@ import { socials } from "@rosspower/ui/content/brand";
 
 export const hero = {
   /** Ross's line, and the title of his first keynote. */
-  quote: "The only limitation is your imagination.",
+  quote: "Your only limitation is your imagination.",
   headline: "Guiding people and businesses to put AI to work properly.",
   body: "I'm the founder of AI Powered. I train teams, set up AI inside companies and help experts turn what they know into products.",
   primary: { label: "See what I do", href: "/#work" },
