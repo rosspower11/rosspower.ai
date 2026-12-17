@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { shareImage } from "@/lib/metadata";
-import { Anton, Geist_Mono, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { DM_Mono, Zalando_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Motion } from "@/components/layout/Motion";
 import { SmoothAnchors } from "@/components/layout/SmoothAnchors";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,34 +12,28 @@ import { siteGraph } from "@/lib/structured-data";
 import { asset } from "@rosspower/ui/lib/asset";
 import "./globals.css";
 
-/** H1 only: the big all-caps display line. */
-const anton = Anton({
-  variable: "--font-anton",
+/** Headlines and body: the same face as aipowered.xyz and aip100.com. */
+const zalando = Zalando_Sans({
+  variable: "--font-zalando",
   subsets: ["latin"],
-  weight: "400",
+  weight: "variable",
 });
 
-/** The italic "voice" accents and the hero line. */
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-/** Headings, names and numbers (the same face as aip100.com). */
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+/** Labels, buttons, numbers. */
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
 
-/** Section labels and small facts. */
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-});
+/**
+ * Runs before the first paint: the saved theme (charcoal unless the visitor chose paper), and
+ * html.anim so things can rise in. If the page's script never starts, .anim comes off again.
+ */
+const boot = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('rp-theme')}catch(e){}
+d.dataset.theme=t==='light'||t==='dark'?t:'dark';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');
+setTimeout(function(){if(!window.__rpReady)d.classList.remove('anim')},3000)}})();`;
 
 /** Homepage SEO, from the build pack (00. START HERE). */
 const title = "Ross Power | Founder of AI Powered, AI speaker and educator";
@@ -73,16 +68,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#1a1a1a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${anton.variable} ${instrumentSerif.variable} ${geistMono.variable} ${plexMono.variable}`}>
+    <html lang="en-GB" data-theme="dark" suppressHydrationWarning className={`${zalando.variable} ${dmMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={siteGraph} />
         <SiteHeader />
         <SmoothAnchors />
+        <Motion />
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <GoogleAnalytics />

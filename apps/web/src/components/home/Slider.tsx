@@ -26,12 +26,12 @@ export function Slider({
       });
   };
   const button =
-    "flex size-11 items-center justify-center border border-ink transition-colors hover:bg-ink hover:text-cream";
+    "flex size-11 items-center justify-center border border-soft text-mid transition-colors hover:border-ink hover:bg-ink hover:text-cream";
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-end gap-4 border-b border-ink pb-3">
-        <p className={hideLabel ? "sr-only" : "type-label mr-auto text-ink/70"}>
+      <div className="flex items-center justify-end gap-4 border-b border-soft pb-3">
+        <p className={hideLabel ? "sr-only" : "type-label mr-auto text-mid"}>
           {label}
         </p>
         <div className="flex gap-2">
@@ -57,7 +57,7 @@ export function Slider({
         ref={track}
         tabIndex={0}
         aria-label={label}
-        className="-mx-(--section-px) flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-(--section-px) px-(--section-px) pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-(--m) flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-(--m) px-(--m) pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>

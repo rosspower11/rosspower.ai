@@ -10,6 +10,10 @@ import { socials } from "@rosspower/ui/content/brand";
 export const hero = {
   /** Ross's line, and the title of his first keynote. */
   quote: "Your only limitation is your imagination.",
+  /** The same line as it breaks in the hero. */
+  quoteLines: ["Your only limitation", "is your imagination."],
+  /** His portrait with the background cut away, which the hero draws in dots. A local copy of images/ross/ross-cutout.png. */
+  portrait: "/static/hero/ross-cutout.png",
   headline: "Guiding people and businesses to put AI to work properly.",
   body: "I'm the founder of AI Powered. I train teams, set up AI inside companies and help experts turn what they know into products.",
   primary: { label: "See what I do", href: "/#work" },
@@ -229,6 +233,9 @@ export const keynotes: Keynote[] = [
 export const speaking = {
   label: "Speaking",
   body: "Every talk names one audience and one problem, and each is tailored to your event. I travel internationally, with speaking already planned across the US, London, Bali, Dubai, Singapore and more through 2027.",
+  /** The same words as `body`, as the section's statement and the line under it. */
+  title: "Every talk names one audience and one problem.",
+  lede: "Each is tailored to your event. I travel internationally, with speaking already planned across the US, London, Bali, Dubai, Singapore and more through 2027.",
   /** Applies to every talk (the speaking draft's "Applies to every talk"). */
   stagesLabel: "Recent stages",
   stages: [
@@ -261,6 +268,9 @@ export const about = {
 export const contact = {
   label: "Contact",
   body: "A keynote, a workshop, work inside your company, a partnership or coaching. We'll come back to you within two working days.",
+  /** The same words as `body`, as the section's statement and the line under it. */
+  title: "A keynote, a workshop, work inside your company, a partnership or coaching.",
+  lede: "We'll come back to you within two working days.",
   thanks: {
     title: "Thank you",
     body: "We've got your enquiry and will come back to you within two working days.",

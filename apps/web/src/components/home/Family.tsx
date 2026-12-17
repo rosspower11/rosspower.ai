@@ -1,6 +1,4 @@
 import Image from "next/image";
-import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { ArrowUpRight } from "@rosspower/ui/components/Icon";
 import { family } from "@/content/family";
 
@@ -9,7 +7,7 @@ type Member = (typeof family.members)[number];
 function Card({ member }: { member: Member }) {
   return (
     <>
-      <div className="relative aspect-[4/5] overflow-hidden border border-ink bg-wash">
+      <div className="relative aspect-[4/5] overflow-hidden bg-wash">
         <Image
           src={member.photo}
           alt={`${member.name}, portrait`}
@@ -19,11 +17,11 @@ function Card({ member }: { member: Member }) {
           style={{ objectPosition: member.position }}
         />
       </div>
-      <h3 className="font-display flex items-center justify-between gap-3 text-[20px] leading-[1.15] tracking-[-0.04em] underline-offset-4 group-hover:[a_&]:underline">
+      <h3 className="flex items-center justify-between gap-3 border-b border-soft pb-3 transition-colors group-hover:[a_&]:border-ink">
         {member.name}
         {member.href ? <ArrowUpRight className="size-3.5 shrink-0" /> : null}
       </h3>
-      <p className="type-p-sm text-ink/80">{member.bio}</p>
+      <p className="type-p-sm text-mid">{member.bio}</p>
     </>
   );
 }
@@ -34,30 +32,26 @@ function Card({ member }: { member: Member }) {
  */
 export function Family() {
   return (
-    <Section
-      id="family"
-      aria-labelledby="family-title"
-      className="overflow-hidden"
-    >
-      <Container className="flex flex-col gap-10">
-        <h2 id="family-title">{family.label}</h2>
+    <section id="family" aria-labelledby="family-title" className="sec overflow-hidden">
+      <div className="wrap">
+        <p className="tag">Family</p>
+        <h2 id="family-title" className="statement" data-rise>
+          {family.label}
+        </h2>
         <ul
           tabIndex={0}
           aria-label="The Power family"
-          className="-mx-(--section-px) flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-(--section-px) px-(--section-px) pb-2 [scrollbar-width:none] laptop:mx-0 laptop:grid laptop:grid-cols-5 laptop:overflow-visible laptop:px-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-(--m) mt-(--gap-block) flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-(--m) px-(--m) pb-2 [scrollbar-width:none] laptop:mx-0 laptop:grid laptop:grid-cols-5 laptop:overflow-visible laptop:px-0 [&::-webkit-scrollbar]:hidden"
         >
-          {family.members.map((member) => (
+          {family.members.map((member, i) => (
             <li
               key={member.name}
+              data-rise
+              style={{ "--i": i } as React.CSSProperties}
               className="group w-[72%] shrink-0 snap-start tablet:w-[38%] laptop:w-auto"
             >
               {member.href ? (
-                <a
-                  href={member.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col gap-4"
-                >
+                <a href={member.href} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4">
                   <Card member={member} />
                 </a>
               ) : (
@@ -68,7 +62,7 @@ export function Family() {
             </li>
           ))}
         </ul>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

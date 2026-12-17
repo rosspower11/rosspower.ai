@@ -5,72 +5,143 @@
 @source "../../../../packages/ui/src";
 
 /* ------------------------------------------------------------------
-   rosspower.ai look (Dec 2026 redesign): white and black, thin rules, square corners.
-   Serif headlines, Helvetica body, small monospace labels, as on Ross's one-pager.
+   rosspower.ai look (Dec 2026): the same system as aipowered.xyz and aip100.com.
+   Two palettes (charcoal, paper), one accent for small marks, hairline rules,
+   light sans headlines (Zalando Sans), small uppercase mono labels (DM Mono), square corners.
    packages/ui/theme.css stays as it is (links.rosspower.ai uses it); these override it here only.
    ------------------------------------------------------------------ */
 @theme {
-  --color-cream: #ffffff; /* page background, text on dark */
-  --color-sand: #f3f2ee; /* alternate sections */
-  --color-ink: #2b2b2d; /* text, buttons, dark bands */
-  --color-mid: #77776f; /* grey: the second colour in titles, link hover */
-  --color-wash: #e6e5df; /* light grey: placeholders */
-  --color-card: #f3f2ee;
-  /* The other names used across the site, mapped onto those. */
-  --color-pine: #47474a;
-  --color-sage: #e6e5df;
-  --color-ice: #f3f2ee;
-  --color-sky: #e6e5df;
-  --color-accent: #e6e5df;
-  --color-blue: #2b2b2d;
-  --color-stone: #e6e5df;
+  /* Defaults are the charcoal palette; the rules below swap them per theme and inside .flip. */
+  --color-cream: #1a1a1a; /* ground */
+  --color-sand: #232322; /* panel */
+  --color-card: #232322;
+  --color-wash: #232322;
+  --color-ink: #f0eee9;
+  --color-mid: #a8a49c; /* second ink: ledes, labels */
+  --color-pine: #a8a49c;
+  --color-tone: #7d7972;
+  --color-line: #5a5751; /* the rule over each section */
+  --color-soft: #383735; /* the rules inside a section */
+  --color-accent: #06d6a0; /* small marks only */
+  /* Older names still used on the inner pages. */
+  --color-sage: #232322;
+  --color-ice: #232322;
+  --color-sky: #232322;
+  --color-blue: #f0eee9;
+  --color-stone: #383735;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-display: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-zalando), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-dm-mono), Menlo, monospace;
+  --font-display: var(--font-zalando), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-zalando), "Helvetica Neue", Arial, sans-serif;
 
-  /* Square corners everywhere, including the shared booking form. */
   --radius-card: 0px;
   --radius-panel: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
   --radius-2xl: 0px;
+
+  --container-site: 1360px;
 }
 
-/* Type sizes: the hero line 34 to 64px (monospace runs wide), section titles 36 to 56px, body 17px, labels 13px. */
+html[data-theme="dark"],
+html[data-theme="light"] .flip {
+  color-scheme: dark;
+  --color-cream: #1a1a1a;
+  --color-sand: #232322;
+  --color-card: #232322;
+  --color-wash: #232322;
+  --color-ink: #f0eee9;
+  --color-mid: #a8a49c;
+  --color-pine: #a8a49c;
+  --color-tone: #7d7972;
+  --color-line: #5a5751;
+  --color-soft: #383735;
+  --color-sage: #232322;
+  --color-ice: #232322;
+  --color-sky: #232322;
+  --color-blue: #f0eee9;
+  --color-stone: #383735;
+}
+html[data-theme="light"],
+html[data-theme="dark"] .flip {
+  color-scheme: light;
+  --color-cream: #f5f3ee;
+  --color-sand: #ebe8e1;
+  --color-card: #ebe8e1;
+  --color-wash: #ebe8e1;
+  --color-ink: #161616;
+  --color-mid: #5c5a55;
+  --color-pine: #5c5a55;
+  --color-tone: #8d8981;
+  --color-line: #161616;
+  --color-soft: #c9c5bc;
+  --color-sage: #ebe8e1;
+  --color-ice: #ebe8e1;
+  --color-sky: #ebe8e1;
+  --color-blue: #161616;
+  --color-stone: #c9c5bc;
+}
+
 :root {
-  --fs-h1: clamp(34px, 4.6vw, 64px);
-  --fs-h2: 30px;
-  --fs-p-lg: 18px;
-  --fs-p: 17px;
-  --fs-label: 13px;
+  --m: clamp(20px, 3.4vw, 48px);
+  --section-px: var(--m);
+  --header-h: 72px;
+  --gap-section: clamp(80px, 11vw, 168px);
+  --gap-head: 28px;
+  --gap-block: clamp(36px, 5vw, 72px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --fs-h1: clamp(2.5rem, 5.9vw, 5.25rem);
+  --fs-h2: clamp(1.875rem, 3.7vw, 3.25rem);
+  --fs-h3: 1.25rem;
+  --fs-p-lg: clamp(1.125rem, 1.45vw, 1.3125rem);
+  --fs-p: 1.0625rem;
+  --fs-p-sm: 0.9375rem;
+  --fs-label: 0.75rem;
 }
 @media (min-width: 810px) {
   :root {
-    --fs-h1: clamp(34px, 4.6vw, 64px);
-    --fs-h2: 38px;
-    --fs-p-lg: 20px;
-    --fs-p: 17px;
-    --fs-label: 13px;
-  }
-}
-@media (min-width: 1200px) {
-  :root {
-    --fs-h1: clamp(34px, 4.6vw, 64px);
-    --fs-h2: 44px;
-    --fs-p: 17px;
-  }
-}
-@media (min-width: 1440px) {
-  :root {
-    --fs-h1: clamp(34px, 4.6vw, 64px);
-    --fs-h2: 44px;
+    --section-px: var(--m);
+    --section-py: clamp(56px, 7vw, 96px);
+    --fs-h1: clamp(2.5rem, 5.9vw, 5.25rem);
+    --fs-h2: clamp(1.875rem, 3.7vw, 3.25rem);
+    --fs-h3: 1.25rem;
+    --fs-p: 1.0625rem;
+    --fs-p-sm: 0.9375rem;
+    --fs-label: 0.75rem;
   }
 }
 
 @layer base {
-  /* The nav isn't fixed, so anchor jumps land at the top of their section. */
-  html { scroll-padding-top: 0; }
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    scrollbar-color: var(--color-mid) var(--color-cream);
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #161616;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .flip {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
 }
 
 /*
@@ -78,51 +149,67 @@
  * an element (text-*, leading-*) still win over these element rules.
  */
 @layer utilities {
-  /* Headlines are Geist Mono in sentence case (the shared theme's h1 is all-caps Anton). */
   h1,
   .type-h1 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
+    font-family: var(--font-sans);
+    font-size: var(--fs-h1);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
     text-transform: none;
+    text-wrap: balance;
   }
   h2,
   .type-h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-  }
-  /* Long titles take two lines, the italic accent starting the second; short ones stay on one line. */
-  .title-split .voice {
-    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--fs-h2);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
   h3,
   .type-h3 {
     font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-h3);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
-  /* Labels: small monospace, sentence case. */
+  /* The second colour in a title, where a page has one: plain, not italic. */
+  .voice {
+    font-family: inherit;
+    font-style: normal;
+    color: var(--color-mid);
+  }
+  .title-split .voice {
+    display: block;
+  }
+  /* Labels: small uppercase mono. */
   .type-label {
     font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 400;
-    letter-spacing: 0;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   p,
   .type-p {
     line-height: 1.55;
+    text-wrap: pretty;
   }
-  /* The booking form (shared with links, which keeps its capitals): sentence-case labels and button here. */
-  form label > span:first-child {
-    letter-spacing: 0;
-    text-transform: none;
+  .type-p-lg {
+    font-size: var(--fs-p-lg);
+    line-height: 1.45;
   }
+  /* The booking form (shared with links): its button follows .btn here. */
   form button[type="submit"] {
     border-radius: 0;
-    letter-spacing: 0;
-    text-transform: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
   }
   /* A talk row's + turns to a cross when it's open. */
   details[open] > summary .talk-mark {
@@ -130,6 +217,324 @@
   }
   summary::-webkit-details-marker {
     display: none;
+  }
+}
+
+/* The select arrow in the booking form is drawn in a fixed colour: redraw it for each ground. */
+html[data-theme="dark"] form select,
+html[data-theme="light"] .flip form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f0eee9' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") !important;
+}
+html[data-theme="light"] form select,
+html[data-theme="dark"] .flip form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23161616' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") !important;
+}
+
+/* ------------------------------------------------------------------
+   Layout primitives (as on aipowered.xyz)
+   ------------------------------------------------------------------ */
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--m);
+}
+/* A section: a rule over it, then its label and content. */
+.sec {
+  padding-bottom: var(--gap-section);
+}
+.sec > .wrap::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: var(--gap-head);
+  background: var(--color-line);
+}
+/* Heading column beside the content. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px 24px;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+  .split-head {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    align-self: start;
+  }
+}
+.tag {
+  display: flex;
+  align-items: center;
+  margin: 0 0 clamp(20px, 3.2vw, 44px);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mid);
+}
+.tag::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.statement {
+  font-size: clamp(2rem, 4.7vw, 4rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.h2s {
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.lede {
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  line-height: 1.45;
+  color: var(--color-mid);
+  max-width: 40em;
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------
+   Buttons: small mono capitals; the fill wipes out (or in) on hover.
+   ------------------------------------------------------------------ */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s var(--ease);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--color-ink);
+  transform-origin: center bottom;
+  transition: transform 0.4s var(--ease);
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0 1rem;
+}
+.btn-ghost {
+  color: var(--color-ink);
+}
+.btn-ghost::before {
+  transform: scaleY(0);
+}
+@media (hover: hover) {
+  .btn:not(.btn-ghost):hover {
+    color: var(--color-ink);
+  }
+  .btn:not(.btn-ghost):hover::before {
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+  .btn-ghost:hover {
+    color: var(--color-cream);
+  }
+  .btn-ghost:hover::before {
+    transform: scaleY(1);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  html.anim .btn:hover {
+    animation: btn-ring 1s var(--ease);
+  }
+}
+html.anim .btn:focus-visible {
+  animation: btn-ring 1s var(--ease);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+@keyframes btn-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 18px transparent; }
+}
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    padding: 0.75rem 1rem;
+  }
+}
+/* A text link in mono capitals. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--color-soft);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+.text-link:hover,
+a:hover > .text-link,
+a:hover .text-link {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
+   Header: the rule under it fills as the page is read.
+   ------------------------------------------------------------------ */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-mid);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 10px 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease);
+}
+.nav-link:hover {
+  color: var(--color-ink);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.header-rule {
+  position: relative;
+  height: 1px;
+  background: var(--color-soft);
+}
+.scroll-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+.scroll-tip {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc((var(--p, 0) - 1) * 100%));
+  pointer-events: none;
+}
+.scroll-tip::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.theme-btn i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: transform 0.6s var(--ease);
+}
+html[data-theme="light"] .theme-btn i {
+  transform: rotate(180deg);
+}
+
+/* Logos that are pictures, not masks: sit them on either ground. */
+html[data-theme="dark"] .logo-img,
+html[data-theme="light"] .flip .logo-img {
+  filter: grayscale(1) invert(1) brightness(1.5);
+  mix-blend-mode: screen;
+}
+html[data-theme="light"] .logo-img,
+html[data-theme="dark"] .flip .logo-img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+/* Things rise in as they are reached (Motion.tsx adds .is-in). Only with html.anim, set before paint. */
+html.anim [data-rise] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html.anim [data-rise].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The theme switch wipes down the page. */
+@keyframes theme-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+html.theme-switch::view-transition-old(root) {
+  animation: none;
+}
+html.theme-switch::view-transition-new(root) {
+  animation: theme-wipe 0.85s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
