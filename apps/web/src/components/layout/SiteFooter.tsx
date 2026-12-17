@@ -1,6 +1,4 @@
 import type { ComponentType } from "react";
-import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import {
   Instagram,
   LinkedIn,
@@ -21,13 +19,13 @@ const socialIcons: Record<
   YouTube,
 };
 
-/** The black band from Ross's one-pager: his four sites in a row, then the company line. */
+/** The foot of the page: wordmark and socials over a rule, his four sites, the company line, then the wordmark again, very large and faint. */
 export function SiteFooter() {
   return (
-    <Section as="footer" tone="ink" className="!pb-0">
-      <Container className="flex flex-col gap-10 py-12 tablet:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <Logo className="w-[168px]" color="#ffffff" />
+    <footer className="w-full overflow-hidden bg-cream text-ink">
+      <div className="wrap flex flex-col gap-10 pt-14 pb-10">
+        <div className="flex flex-wrap items-center justify-between gap-6 ">
+          <Logo className="w-[148px]" color="var(--color-ink)" />
           <ul className="flex gap-2" aria-label="Ross on social media">
             {socials.map(({ label, href }) => {
               const Icon = socialIcons[label];
@@ -38,9 +36,9 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex size-11 items-center justify-center border border-cream/30 transition-colors hover:border-cream hover:bg-cream hover:text-ink"
+                    className="flex size-11 items-center justify-center border border-soft text-mid transition-colors hover:border-ink hover:bg-ink hover:text-cream"
                   >
-                    <Icon className="size-[18px]" />
+                    <Icon className="size-[16px]" />
                   </a>
                 </li>
               );
@@ -48,30 +46,25 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-cream/25 pt-6 laptop:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-1 border-t border-soft pt-4 laptop:grid-cols-4">
           {footer.sites.map((site) => (
             <li key={site.label}>
-              <a
-                href={site.href}
-                className="type-label font-semibold transition-colors hover:text-wash"
-              >
+              <a href={site.href} className="nav-link">
                 {site.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex flex-col gap-2 text-cream/70 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
-          <p className="type-p-sm max-w-[640px]">{footer.company}</p>
-          <p className="type-p-sm shrink-0">
-            © {new Date().getFullYear()} Ross Power
-          </p>
+        <div className="flex flex-col gap-3 text-mid tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
+          <p className="type-label max-w-[60ch]">{footer.company}</p>
+          <p className="type-label shrink-0">© {new Date().getFullYear()} Ross Power</p>
         </div>
-      </Container>
-      {/* The wordmark again, very large and faint, running off the bottom edge. */}
-      <div className="overflow-hidden px-(--section-px)">
-        <Logo className="-mb-[2.5%] w-full opacity-[0.09]" color="#ffffff" />
       </div>
-    </Section>
+      {/* The wordmark again, very large and faint, running off the bottom edge. */}
+      <div className="wrap overflow-hidden">
+        <Logo className="-mb-[2.5%] w-full opacity-[0.09]" color="var(--color-ink)" />
+      </div>
+    </footer>
   );
 }

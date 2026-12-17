@@ -3,31 +3,23 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@rosspower/ui/lib/cn";
 
 /**
- * rosspower.ai buttons: square, sentence case ("Book Ross"), semibold sans, 1px border.
- * Same props as the shared Button (packages/ui), which links.rosspower.ai keeps using.
+ * rosspower.ai buttons, as on aipowered.xyz: small mono capitals in a square 1px box.
+ * Filled ones empty on hover and outlined ones fill. The colours come from the theme, so the
+ * same button is right on charcoal, on paper and inside a flipped band.
  */
 const variants = {
-  /** Primary on light grounds: forest pill. */
-  accent: "bg-ink text-cream border-ink hover:bg-pine hover:border-pine",
-  /** Light pill on dark grounds. */
-  cream: "bg-cream text-ink border-cream hover:bg-wash hover:border-wash",
-  /** Dark pill on light grounds. */
-  ink: "bg-ink text-cream border-ink hover:bg-pine hover:border-pine",
-  /** Forest outline. */
-  outline: "bg-transparent text-ink border-ink hover:bg-ink hover:text-cream",
-  /** Cream outline on dark grounds and photos. */
-  "outline-light": "bg-transparent text-cream border-cream hover:bg-cream hover:text-ink",
+  accent: "",
+  cream: "",
+  ink: "",
+  outline: "btn-ghost",
+  "outline-light": "btn-ghost",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;
 
 /** The classes, for a <button> or <a> that isn't a Next link. */
 export const buttonClass = (variant: ButtonVariant = "ink", size: "md" | "sm" = "md") =>
-  cn(
-    "inline-flex min-h-11 items-center justify-center gap-2.5 border font-sans font-semibold whitespace-nowrap transition-colors",
-    size === "md" ? "px-7 py-3.5 text-[16px] leading-none" : "px-5 py-2.5 text-[15px] leading-none",
-    variants[variant],
-  );
+  cn("btn", size === "sm" && "btn-sm", variants[variant]);
 
 type ButtonProps = ComponentPropsWithoutRef<typeof Link> & { variant?: ButtonVariant; size?: "md" | "sm" };
 

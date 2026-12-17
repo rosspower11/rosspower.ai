@@ -1,9 +1,6 @@
 import Image from "next/image";
-import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { ArrowUpRight } from "@rosspower/ui/components/Icon";
 import { voices } from "@/content/voices";
-import { SectionHead } from "./SectionHead";
 import { Slider } from "./Slider";
 
 /**
@@ -12,30 +9,20 @@ import { Slider } from "./Slider";
  */
 export function Voices() {
   return (
-    <Section
-      id="voices"
-      tone="sand"
-      aria-labelledby="voices-title"
-      className="overflow-hidden"
-    >
-      <Container className="flex flex-col gap-10 tablet:gap-14">
-        <div className="flex flex-col gap-6 laptop:flex-row laptop:items-end laptop:justify-between">
-          <SectionHead
-            id="voices-title"
-            title={voices.label}
-            body={voices.body}
-          />
-          <a
-            href={voices.more.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="type-label inline-flex items-center gap-2 self-start underline-offset-4 hover:underline laptop:self-auto"
-          >
+    <section id="voices" aria-labelledby="voices-title" className="sec overflow-hidden">
+      <div className="wrap flex flex-col">
+        <p className="tag">{voices.label}</p>
+        <div className="mb-(--gap-block) flex flex-col gap-6 laptop:flex-row laptop:items-end laptop:justify-between">
+          <h2 id="voices-title" className="statement max-w-[15em]" data-rise>
+            {voices.body}
+          </h2>
+          <a href={voices.more.href} target="_blank" rel="noopener noreferrer" className="text-link self-start laptop:self-auto">
             {voices.more.label}
             <ArrowUpRight className="size-3.5" />
           </a>
         </div>
 
+        <div className="flex flex-col gap-10 tablet:gap-14">
         <Slider label="Stories on video" hideLabel>
           {voices.films.map((film) => (
             <li
@@ -48,14 +35,14 @@ export function Voices() {
                 preload="none"
                 poster={film.poster}
                 aria-label={`${film.name} on working with Ross`}
-                className="aspect-video w-full border border-ink bg-ink object-cover"
+                className="aspect-video w-full border border-soft bg-wash object-cover"
               >
                 <source src={film.video} type="video/mp4" />
               </video>
-              <blockquote className="font-display text-[18px] leading-[1.35] tracking-[-0.03em]">
+              <blockquote className="text-[19px] leading-[1.35] tracking-[-0.015em]">
                 “{film.quote}”
               </blockquote>
-              <p className="type-label text-ink/70">
+              <p className="type-label text-mid">
                 {film.name} · {film.role}
               </p>
             </li>
@@ -66,9 +53,9 @@ export function Voices() {
           {voices.quotes.map((q) => (
             <li
               key={q.quote}
-              className="flex w-[84%] shrink-0 snap-start flex-col justify-between gap-8 border border-ink bg-cream p-6 tablet:w-[46%] laptop:w-[31.5%] tablet:p-7"
+              className="flex w-[84%] shrink-0 snap-start flex-col justify-between gap-8 border border-soft p-6 tablet:w-[46%] laptop:w-[31.5%] tablet:p-7"
             >
-              <blockquote className="font-display text-[16px] leading-[1.45] tracking-[-0.03em]">
+              <blockquote className="text-[17px] leading-[1.45]">
                 “{q.quote}”
               </blockquote>
               <div className="flex items-center gap-4">
@@ -81,7 +68,7 @@ export function Voices() {
                     className="object-cover grayscale"
                   />
                 </div>
-                <p className="type-label text-ink/70">
+                <p className="type-label text-mid">
                   <span className="block text-ink">{q.name}</span>
                   {q.role}
                 </p>
@@ -89,7 +76,8 @@ export function Voices() {
             </li>
           ))}
         </Slider>
-      </Container>
-    </Section>
+        </div>
+      </div>
+    </section>
   );
 }

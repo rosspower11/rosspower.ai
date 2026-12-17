@@ -20,8 +20,8 @@ export default function HomePage() {
       <About />
       <Family />
       <Voices />
-      <Contact />
       <Find />
+      <Contact />
     </>
   );
 }
